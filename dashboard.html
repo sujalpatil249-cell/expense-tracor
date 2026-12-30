@@ -1,0 +1,23 @@
+{% set percent = (c['value'] / stats['value'] * 100) if stats['value'] else 0 %}
+<div class="d-flex flex-wrap justify-content-between small">
+  <span>{{ c['category'] }}</span>
+  <span>{{ c['products'] }} products, {{ c['units'] }}</span>
+  <span>₹{{ '{:,.2f}'.format(c['value']) }} ({{ percent|round(1) }}%)</span>
+</div>
+</div>
+<div class="progress mb-3" role="progressbar" aria-label="{{ c['category'] }}" aria-valuenow="{{ percent|round|int }}" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="--pct: {{ percent }}%;"></div>
+</div>
+{% else %}
+<p class="text-muted">No data yet. Add a product to see analytics.</p>
+{% endfor %}
+</div>
+</div>
+</div>
+{% endblock %}
+
+<style>
+  .progress-bar {
+    width: var(--pct, 0%);
+  }
+</style>
